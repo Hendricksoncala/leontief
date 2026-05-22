@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelo de Leontief</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="nav-logo">Leontief</span>
+      <ul class="nav-links">
+        <li><a href="#calculadora">Calculadora</a></li>
+        <li><a href="#reporte">Reporte</a></li>
+        <li><a href="#teoria">Teoría</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">Álgebra Lineal Aplicada</p>
+      <h1 class="hero-title">Modelo de<br>Insumo-Producto</h1>
+      <p class="hero-subtitle">
+        Analiza la interdependencia entre sectores de una empresa<br>
+        mediante la ecuación <em>x = (I−A)⁻¹d</em> de Wassily Leontief.
+      </p>
+      <a href="#calculadora" class="btn-primary">Ir a la calculadora</a>
+    </div>
+  </section>
+
+  <!-- TEORIA -->
+  <section class="section bg-soft" id="teoria">
+    <div class="container">
+      <h2 class="section-title">¿Cómo funciona?</h2>
+      <p class="section-sub">El modelo describe cómo cada sector consume insumos de los demás para producir.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">A</div>
+          <h3>Matriz de coeficientes</h3>
+          <p>Cada elemento a<sub>ij</sub> indica cuántas unidades del sector <em>i</em> necesita el sector <em>j</em> para producir una unidad.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">d</div>
+          <h3>Demanda final</h3>
+          <p>Vector con las unidades que cada sector debe entregar al mercado externo, independiente de la producción interna.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">x</div>
+          <h3>Producción total</h3>
+          <p>Solución al sistema: <em>x = (I−A)⁻¹d</em>. Representa la producción bruta necesaria para satisfacer toda la demanda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="section" id="calculadora">
+    <div class="container">
+      <h2 class="section-title">Calculadora</h2>
+      <p class="section-sub">Ingresa los coeficientes técnicos y la demanda final para calcular la producción total requerida.</p>
+
+      <div class="calc-layout">
+        <!-- Inputs -->
+        <div class="calc-inputs">
+
+          <div class="input-block">
+            <div class="input-block-header">
+              <span class="input-block-title">Matriz de coeficientes técnicos <em>A</em></span>
+              <button class="btn-reset" onclick="resetToExample()">Ejemplo del proyecto</button>
+            </div>
+            <p class="input-hint">Valores entre 0 y 1. Cada columna debe sumar menos de 1.</p>
+
+            <div class="matrix-wrap">
+              <div class="matrix-col-labels">
+                <div></div>
+                <div>Producción</div>
+                <div>Ventas</div>
+                <div>Adm.</div>
+              </div>
+              <div class="matrix-row" id="row-prod">
+                <span class="row-lbl">Producción</span>
+                <input type="number" class="cell" id="a00" value="0.2" min="0" max="0.99" step="0.01">
+                <input type="number" class="cell" id="a01" value="0.1" min="0" max="0.99" step="0.01">
+                <input type="number" class="cell" id="a02" value="0.3" min="0" max="0.99" step="0.01">
+              </div>
+              <div class="matrix-row">
+                <span class="row-lbl">Ventas</span>
+                <input type="number" class="cell" id="a10" value="0.3" min="0" max="0.99" step="0.01">
+                <input type="number" class="cell" id="a11" value="0.4" min="0" max="0.99" step="0.01">
+                <input type="number" class="cell" id="a12" value="0.1" min="0" max="0.99" step="0.01">
+              </div>
+              <div class="matrix-row">
+                <span class="row-lbl">Adm.</span>
+                <input type="number" class="cell" id="a20" value="0.1" min="0" max="0.99" step="0.01">
+                <input type="number" class="cell" id="a21" value="0.2" min="0" max="0.99" step="0.01">
+                <input type="number" class="cell" id="a22" value="0.2" min="0" max="0.99" step="0.01">
+              </div>
+            </div>
+          </div>
+
+          <div class="input-block">
+            <div class="input-block-title">Demanda final <em>d</em></div>
+            <p class="input-hint">Unidades externas requeridas por sector.</p>
+            <div class="demand-row">
+              <div class="demand-item">
+                <label>Producción</label>
+                <input type="number" class="cell demand-cell" id="d0" value="100" min="0" step="1">
+              </div>
+              <div class="demand-item">
+                <label>Ventas</label>
+                <input type="number" class="cell demand-cell" id="d1" value="80" min="0" step="1">
+              </div>
+              <div class="demand-item">
+                <label>Adm.</label>
+                <input type="number" class="cell demand-cell" id="d2" value="50" min="0" step="1">
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-calc" id="btn-calc" onclick="calcular()">
+            <span id="btn-text">Calcular producción total</span>
+          </button>
+
+          <div class="error-box hidden" id="error-box">
+            <span id="error-text"></span>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="calc-results hidden" id="results">
+
+          <div class="results-header">Producción total requerida</div>
+
+          <div class="result-cards" id="result-cards"></div>
+
+          <div class="bar-section">
+            <div class="bars-label">Distribución proporcional</div>
+            <div id="bars"></div>
+          </div>
+
+          <div class="scenario-box" id="scenario-box"></div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="scenario" onclick="switchTab(this,'scenario')">Escenario +20%</button>
+            <button class="tab" data-tab="inverse" onclick="switchTab(this,'inverse')">Matriz (I−A)⁻¹</button>
+            <button class="tab" data-tab="iminus" onclick="switchTab(this,'iminus')">Matriz I−A</button>
+          </div>
+
+          <div id="tab-scenario" class="tab-content">
+            <div class="scenario-table" id="scenario-table"></div>
+          </div>
+          <div id="tab-inverse" class="tab-content hidden">
+            <p class="matrix-caption">Multiplicadores: el valor en [i,j] indica cuánto aumenta la producción de <em>i</em> cuando la demanda de <em>j</em> sube en 1 unidad.</p>
+            <div id="inv-matrix"></div>
+          </div>
+          <div id="tab-iminus" class="tab-content hidden">
+            <p class="matrix-caption">Matriz identidad menos coeficientes técnicos. Su inversa resuelve el sistema.</p>
+            <div id="iminus-matrix"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTE -->
+  <section class="section bg-soft" id="reporte">
+    <div class="container">
+      <h2 class="section-title">Reporte del proyecto</h2>
+      <p class="section-sub">Cómo esta aplicación apoya la toma de decisiones en cada sector empresarial.</p>
+
+      <div class="report-grid">
+        <div class="report-card">
+          <div class="report-num">01</div>
+          <h3>Planificación de producción</h3>
+          <p>El departamento de Producción puede determinar exactamente cuántas unidades debe fabricar, considerando que parte de su output será consumido internamente por Ventas y Administración. El modelo elimina el cálculo manual de dependencias circulares.</p>
+        </div>
+        <div class="report-card">
+          <div class="report-num">02</div>
+          <h3>Optimización comercial</h3>
+          <p>Ventas puede simular escenarios de demanda externa (como el incremento del 20%) y proyectar el impacto en toda la cadena antes de comprometerse con clientes. Reduce sobrestock y subproducción.</p>
+        </div>
+        <div class="report-card">
+          <div class="report-num">03</div>
+          <h3>Control administrativo</h3>
+          <p>Administración obtiene una visión sistémica de los insumos que consume y produce. La matriz inversa revela los multiplicadores: qué tan sensible es cada sector ante cambios en la demanda de otro.</p>
+        </div>
+        <div class="report-card">
+          <div class="report-num">04</div>
+          <h3>Decisiones estratégicas</h3>
+          <p>La dirección puede usar el análisis de escenarios para evaluar expansiones, reducciones de personal o nuevos mercados, todo con respaldo matemático y sin necesidad de recalcular desde cero.</p>
+        </div>
+      </div>
+
+      <div class="report-footer">
+        <div class="report-origin">
+          <strong>Origen del modelo</strong>
+          <p>Desarrollado por Wassily Leontief (Premio Nobel de Economía, 1973) para analizar economías nacionales. Hoy se aplica en empresas para planificación de recursos, supply chain y análisis de dependencias departamentales.</p>
+        </div>
+        <div class="report-formula">
+          <div class="formula-display">x = (I − A)⁻¹ · d</div>
+          <p class="formula-caption">Ecuación central del modelo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Modelo de Insumo-Producto · Álgebra Lineal · 2026</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
